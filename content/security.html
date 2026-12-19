@@ -1,0 +1,23 @@
+---
+title: Security
+description: Security limitations of Rattle and of the community toolchain.
+---
+<h1>Security</h1>
+<p>Read upstream's <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md">threat model</a> before relying on any proof. In summary:</p>
+<ul>
+<li><strong>Not audited.</strong> Upstream says Rattle should not be used for deployment, or for verifying untrusted or malicious code. It lists known holes in both Rattle and AnTT.</li>
+<li><strong>The compiler binary is not verified.</strong> It statically links AnTT, which is itself unverified, and musl. Theorems about the compiler do not strictly carry over to the executable.</li>
+<li><strong>Proofs end at a model.</strong> The x86 and Linux models are tested, not proved, and assume the processor and kernel have no bugs.</li>
+<li><strong>Build files and caches are trusted input.</strong> A check does not defend against hostile build files or forged caches. Do not share Bazel or AnTT caches with untrusted jobs, and do not run pull requests from forks with a shared cache.</li>
+<li><strong>Test scripts are for trusted input only.</strong></li>
+<li><strong>Foreign code.</strong> Calls to C take their declared contract as an axiom.</li>
+</ul>
+<h2>Specific to the community packaging</h2>
+<ul>
+<li>Archives carry <code>SHA256SUMS</code>; the archive checksum is recorded in two repositories and checked by the Dockerfile, CI and the GitHub Action. A checksum from the same server as the download only protects against corruption.</li>
+<li>The images run as root and the 0.1.0 images have no SBOM.</li>
+<li>The VS Code extension runs Bazel and the compiler on your workspace and disables those commands in untrusted workspaces.</li>
+<li>The review with its findings: <a href="https://github.com/rattle-tools/rattle-toolchain/blob/main/docs/security-review.md">docs/security-review.md</a>.</li>
+</ul>
+<h2>Reporting a problem</h2>
+<p>For these community repositories, use the <em>Report a vulnerability</em> button in the repository's Security tab. For Rattle itself, use <a href="https://github.com/anthropics/rattle/issues">upstream's issues</a> (upstream calls the project unmaintained).</p>

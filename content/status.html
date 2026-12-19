@@ -1,0 +1,42 @@
+---
+title: Status
+description: What has been tested for the community Rattle toolchain, on what, and what has not.
+---
+<h1>Status</h1>
+<p>As of 2026-12-19. The full record with commands is in <a href="https://github.com/rattle-tools/rattle-toolchain/blob/main/docs/validation.md">docs/validation.md</a>. Testing was done on WSL2 Ubuntu 24.04 (16 cores), Docker, and GitHub-hosted <code>ubuntu-24.04</code> runners.</p>
+
+<h2>Versions</h2>
+<table>
+<tr><th>Toolchain</th><th>Upstream commit</th><th>Bazel</th><th>Platform</th></tr>
+<tr><td>0.1.0</td><td><code>3237c1496bb7566637d2bacf51c67d8c984d4e56</code></td><td>9.3.1</td><td>linux/amd64, AVX2</td></tr>
+</table>
+<p>Compiler SHA-256: <code>f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0</code>. Comments in the <a href="https://github.com/anthropics/rattle/issues/13">upstream issue #13</a> report independent bootstraps of the same commit with the same hash. We have not verified those reports.</p>
+
+<h2>Tested</h2>
+<table>
+<tr><th>What</th><th>Result</th></tr>
+<tr><td>Install the release archive on a bare Ubuntu host without Docker; hello world, passing proof, rejected proof</td><td class="pass">pass</td></tr>
+<tr><td>Anonymous pull of the GHCR and Docker Hub images (<code>0.1.0</code>, <code>latest</code>); same three tests</td><td class="pass">pass, identical digest</td></tr>
+<tr><td><code>setup-rattle@v1</code> from an independent repository on hosted runners</td><td class="pass">pass</td></tr>
+<tr><td>The toolchain repository's CI: lint, scan, image build from the archive, full test set</td><td class="pass">pass</td></tr>
+<tr><td>Jenkinsfile on a fresh Jenkins LTS controller in Docker</td><td class="pass">pass</td></tr>
+<tr><td>Dev Container configuration with the <code>devcontainer</code> command-line tool</td><td class="pass">pass</td></tr>
+<tr><td>VS Code extension: 24 unit tests, bundle activation, 5 tests in VS Code 1.151.1</td><td class="pass">pass</td></tr>
+</table>
+
+<h2>Not tested</h2>
+<ul>
+<li class="todo">A real GitLab pipeline (the template's commands were run locally).</li>
+<li class="todo">The VS Code Dev Containers interface; Jenkins in production.</li>
+<li class="todo">A real Bazel build driven from the VS Code extension; its Docker and WSL modes.</li>
+<li class="todo">Any platform other than Linux x86-64 with AVX2.</li>
+<li class="todo">Rebuilding the compiler from source on another host ourselves.</li>
+<li class="todo">Rattle programs beyond a few tiny crates.</li>
+</ul>
+
+<h2>Known gaps</h2>
+<ul>
+<li>The images run as root.</li>
+<li>The 0.1.0 images were built locally and have no SBOM or provenance attestation. Releases built by CI add both.</li>
+<li>GitHub Actions in the community repositories are pinned by tag, not by commit.</li>
+</ul>

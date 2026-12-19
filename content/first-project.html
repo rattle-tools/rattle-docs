@@ -1,0 +1,40 @@
+---
+title: First project
+description: Build hello world, then see a proof obligation pass and a wrong program rejected.
+---
+<h1>Your first project</h1>
+<p>The <a href="https://github.com/rattle-tools/rattle-toolchain/tree/main/examples">examples</a> in the toolchain repository are small standalone Bazel projects. Clone it, install the toolchain (<a href="install.html">Install</a>), then:</p>
+
+<h2>Hello world</h2>
+<pre><code>cd examples/hello-world
+bazel build //...
+bazel-bin/hello        # Hello from Rattle</code></pre>
+<p>This uses the Rust dialect (<code>#![dialect(Rust)]</code>): the compiler proves the program memory safe without any contract. Upstream describes the dialect in <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md">the guide</a>.</p>
+
+<h2>A proof that passes</h2>
+<pre><code>// examples/formal-verification/verified/src/lib.rt
+#[total]
+pub fn add(x: u8, y: u8) -> u8
+    requires { x + y &lt; 256 }
+    ensures { result ≡ x + y }
+{
+    x + y
+}</code></pre>
+<pre><code>cd examples/formal-verification
+bazel build //verified     # succeeds</code></pre>
+<p>A Rattle build succeeds only if every proof obligation is discharged. Here the <code>requires</code> clause lets the compiler prove that <code>x + y</code> cannot overflow a <code>u8</code>.</p>
+
+<h2>A proof that is rejected</h2>
+<p>The <code>rejected</code> crate is the same function without the <code>requires</code> line.</p>
+<pre><code>bazel build //rejected     # must fail</code></pre>
+<p>The compiler stops with an error like this (abridged from real output):</p>
+<pre><code>error: `add` has goals that its tactic doesn't prove
+ --> rejected/src/lib.rt:5:1
+    goal overflow_add-result, line 8 : (args.x + args.y) &lt; (2 ^ 8)
+      ... at `known.args.x` = `255`
+      ... `known.args.y` = `1`</code></pre>
+<p>It names the unprovable goal and a counterexample, <code>255 + 1</code>. The repository's negative test checks for exactly this goal, so a build that fails for any other reason does not count.</p>
+<div class="note"><code>rattle build --unproved</code> exists upstream and skips all proofs. It gives no guarantees and is never used in these tests or templates.</div>
+
+<h2>Next</h2>
+<p>Learn the language from <a href="learn.html">upstream's guide</a>, or add the toolchain to your <a href="ci.html">CI</a>.</p>

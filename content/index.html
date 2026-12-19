@@ -1,0 +1,33 @@
+---
+title: Home
+description: Unofficial, community-maintained tools for trying the Rattle language without the multi-hour compiler bootstrap.
+---
+<h1>Try Rattle without the 4 to 6 hour build</h1>
+<p class="lead"><a href="https://github.com/anthropics/rattle">Rattle</a> is a Rust-like language whose programs can be proved correct, written by Anthropic as a research preview. Building its compiler from source takes hours. These community projects package a prebuilt toolchain so you can run your first program in minutes.</p>
+<div class="note"><strong>Read this first.</strong> This is an unofficial project. Upstream says Rattle is "not security audited" and must not be used for deployment or for verifying untrusted or malicious code. The compiler binary here is not itself formally verified. Linux x86-64 with AVX2 only.</div>
+
+<h2>Pick a starting point</h2>
+<div class="cards">
+  <div class="card"><h3><a href="install.html">Install</a></h3><p>Docker image, release archive, or GitHub Action.</p></div>
+  <div class="card"><h3><a href="first-project.html">First project</a></h3><p>Hello world, then a proof that passes and one that is rejected.</p></div>
+  <div class="card"><h3><a href="ci.html">CI/CD</a></h3><p>GitHub Actions, GitLab CI and Jenkins.</p></div>
+  <div class="card"><h3><a href="editor.html">Editor</a></h3><p>VS Code extension (early) and what upstream provides.</p></div>
+  <div class="card"><h3><a href="learn.html">Learn Rattle</a></h3><p>Upstream's guide, reference and threat model.</p></div>
+  <div class="card"><h3><a href="status.html">Status</a></h3><p>What has and has not been tested.</p></div>
+</div>
+
+<h2>The projects</h2>
+<table>
+<tr><th>Repository</th><th>What it is</th><th>State</th></tr>
+<tr><td><a href="https://github.com/rattle-tools/rattle-toolchain">rattle-toolchain</a></td><td>Toolchain archive, Docker images, scripts, examples, CI templates</td><td>0.1.0 released</td></tr>
+<tr><td><a href="https://github.com/rattle-tools/setup-rattle">setup-rattle</a></td><td>GitHub Action that installs the toolchain and verifies its checksum</td><td>v1 on the Marketplace</td></tr>
+<tr><td><a href="https://github.com/rattle-tools/rattle-vscode">rattle-vscode</a></td><td>VS Code extension: highlighting, snippets, build and verify commands</td><td>0.1.0 prerelease</td></tr>
+<tr><td><a href="https://github.com/rattle-tools/rattle-docs">rattle-docs</a></td><td>This website</td><td>early</td></tr>
+</table>
+<p>Planned, not started: a language server for Rattle, a larger examples repository, and a local playground. See <a href="community.html">Community</a>.</p>
+
+<h2>Quick start</h2>
+<pre><code>docker run --rm -it -v "$PWD":/workspace ghcr.io/rattle-tools/rattle:0.1.0
+# inside the container, once:
+echo "common --override_module=rattle=/opt/rattle/rattle" &gt;&gt; ~/.bazelrc</code></pre>
+<p>Then continue with <a href="first-project.html">your first project</a>.</p>

@@ -1,0 +1,28 @@
+---
+title: Community
+description: Related community projects, the upstream discussion, the roadmap and how to contribute.
+---
+<h1>Community</h1>
+<h2>Prior and related work</h2>
+<p>Several people published prebuilt Rattle binaries and tools before this site existed. They are discussed in <a href="https://github.com/anthropics/rattle/issues/13">anthropics/rattle#13</a>. This project is not the first and does not replace them:</p>
+<ul>
+<li><a href="https://github.com/Decryptu/rattle-prebuilt">Decryptu/rattle-prebuilt</a>: prebuilt compiler for the same commit.</li>
+<li><a href="https://github.com/CS21B043/rattle-bench">CS21B043/rattle-bench</a> and <a href="https://github.com/CS21B043/setup-rattle">CS21B043/setup-rattle</a>: bootstrap workflow, and a GitHub Action that checks the compiler hash and caches proofs.</li>
+<li><a href="https://github.com/pete-builds/rattle-workshop">pete-builds/rattle-workshop</a>: notes on building the compiler in a container.</li>
+</ul>
+
+<h2>Roadmap</h2>
+<p>Planned and not started (no dates):</p>
+<ul>
+<li><strong>rattle-lsp:</strong> completion, navigation and diagnostics for <code>.rt</code>. Needs a design note first, because the compiler is a batch tool.</li>
+<li><strong>rattle-examples:</strong> practical examples that build in CI against the published toolchain.</li>
+<li><strong>rattle-playground:</strong> a local-only playground first. A public one would execute untrusted code, which upstream warns against, so it needs a sandbox design before any hosting.</li>
+<li><strong>Next toolchain release:</strong> candidates are a non-root image, SBOM and provenance, and shipping the <code>antt</code> binary.</li>
+</ul>
+
+<h2>Contribute</h2>
+<ul>
+<li>Open an issue or pull request in the relevant <a href="https://github.com/rattle-tools">rattle-tools</a> repository. Changes go through pull requests and CI.</li>
+<li>Useful reports: a matching or mismatching compiler hash from your own bootstrap, platforms you need, and examples that fail.</li>
+<li>Rules we keep: never disable proof checking to make a test pass; tests that expect a failure must check the intended reason; claims in docs must match what was tested.</li>
+</ul>

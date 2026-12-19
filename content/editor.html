@@ -1,0 +1,29 @@
+---
+title: Editor support
+description: The unofficial VS Code extension for Rattle and AnTT, and what editor tooling upstream provides.
+---
+<h1>Editor support</h1>
+<h2>VS Code extension (early)</h2>
+<p><a href="https://github.com/rattle-tools/rattle-vscode">rattle-vscode</a> 0.1.0 is a <strong>prerelease</strong>. It is not on the Visual Studio Marketplace; install the VSIX from the release page:</p>
+<pre><code>gh release download v0.1.0 --repo rattle-tools/rattle-vscode --pattern '*.vsix'
+code --install-extension rattle-vscode-0.1.0.vsix</code></pre>
+<table>
+<tr><th>Feature</th><th>Status</th></tr>
+<tr><td>Recognise <code>.rt</code> and <code>.antt</code> files</td><td class="pass">tested in a real VS Code</td></tr>
+<tr><td>Syntax highlighting (AnTT is highlighted inside <code>requires</code>/<code>ensures</code> clauses)</td><td class="pass">grammar unit-tested</td></tr>
+<tr><td>Snippets, language configuration</td><td>present, lightly tested</td></tr>
+<tr><td>Toolchain detection</td><td class="pass">unit-tested</td></tr>
+<tr><td>Build and Verify commands (Bazel)</td><td class="todo">tested with a fake Bazel only, not a real build from the extension</td></tr>
+<tr><td>Compiler errors in the Problems panel</td><td class="pass">tested in a real VS Code with captured real compiler output</td></tr>
+<tr><td>Docker and WSL execution</td><td class="todo">command construction tested; not run</td></tr>
+<tr><td>Completion, hover, go-to-definition for <code>.rt</code></td><td class="todo">not available</td></tr>
+</table>
+<p>Build and Verify are disabled in untrusted workspaces, because upstream says Rattle must not be used on untrusted code.</p>
+
+<h2>What upstream provides</h2>
+<p>Checked in the pinned upstream commit:</p>
+<ul>
+<li><strong>AnTT</strong> (the proof language): a language server, <code>antt lsp</code>, with diagnostics, semantic tokens, hover, go-to-definition and formatting, described in <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/tooling.md">antt/docs/tooling.md</a>. It is built from upstream's Rust sources; the community toolchain archive does not include the <code>antt</code> program. The extension can start it if you set a path, but that path is untested.</li>
+<li><strong>Rattle</strong> (<code>.rt</code> files): no language server and no editor grammar. There is a formatter: <code>bazel run //tools/format/cli:rattle_format -- FILE..</code>.</li>
+</ul>
+<p>A standalone Rattle language server is on the roadmap but needs design work first, since the compiler is a batch command-line tool.</p>

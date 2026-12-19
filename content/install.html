@@ -1,0 +1,45 @@
+---
+title: Install
+description: Install the community Rattle toolchain with Docker, the release archive, or the GitHub Action.
+---
+<h1>Install</h1>
+<p>All methods give you Rattle built from upstream commit <code>3237c14</code> with Bazel 9.3.1.</p>
+<h2>Requirements</h2>
+<ul>
+<li>Linux x86-64 with <strong>AVX2</strong> (check: <code>grep -qw avx2 /proc/cpuinfo</code>). On Windows use WSL2. ARM, macOS and native Windows are not supported by upstream.</li>
+<li>About 16 GiB of memory is comfortable. The first build checks the whole standard library, which took about 3 minutes on 16 cores and about 13 minutes on a 4-core GitHub runner.</li>
+<li>Network access: Bazel downloads modules on first use.</li>
+</ul>
+
+<h2>Docker (no login needed)</h2>
+<pre><code>docker pull ghcr.io/rattle-tools/rattle:0.1.0
+# or
+docker pull istra23/rattle:0.1.0
+docker run --rm -it -v "$PWD":/workspace ghcr.io/rattle-tools/rattle:0.1.0</code></pre>
+<p>Both registries serve the same image (digest <code>sha256:ff09f509...</code>). The 0.1.0 image contains the full upstream tree (about 2 GB) and runs as root. Inside it, add this once so your project can depend on the toolchain:</p>
+<pre><code>echo "common --override_module=rattle=/opt/rattle/rattle" &gt;&gt; ~/.bazelrc</code></pre>
+
+<h2>Release archive (no Docker)</h2>
+<pre><code>curl -fLO https://github.com/rattle-tools/rattle-toolchain/releases/download/v0.1.0/rattle-0.1.0-linux-x86_64.tar.gz
+curl -fLO https://github.com/rattle-tools/rattle-toolchain/releases/download/v0.1.0/rattle-0.1.0-linux-x86_64.tar.gz.sha256
+sha256sum -c rattle-0.1.0-linux-x86_64.tar.gz.sha256
+tar -xzf rattle-0.1.0-linux-x86_64.tar.gz
+export RATTLE_HOME=$PWD/rattle-0.1.0-linux-x86_64
+export PATH=$RATTLE_HOME/bin:$PATH
+sed "s|@RATTLE_HOME@|$RATTLE_HOME|" $RATTLE_HOME/share/rattle.bazelrc.template &gt;&gt; ~/.bazelrc</code></pre>
+<p>You also need gcc, Python 3, unzip and Bazel (or Bazelisk) 9.3.1. The archive's SHA-256 is recorded in the <a href="https://github.com/rattle-tools/rattle-toolchain/blob/main/RELEASES.sha256">repository</a> so you can compare it with a second source.</p>
+
+<h2>GitHub Actions</h2>
+<pre><code>steps:
+  - uses: actions/checkout@v4
+  - uses: rattle-tools/setup-rattle@v1
+    with:
+      version: '0.1.0'
+  - run: bazel build //...</code></pre>
+<p>The action verifies the archive checksum before extracting and fails on anything but Linux x86-64. See <a href="ci.html">CI/CD</a>.</p>
+
+<h2>Dev Container</h2>
+<p>The <a href="https://github.com/rattle-tools/rattle-toolchain/tree/main/.devcontainer">toolchain repository</a> contains a Dev Container configuration based on the GHCR image.</p>
+
+<h2>Using it from your project</h2>
+<p>Your <code>MODULE.bazel</code> needs only <code>bazel_dep(name = "rattle")</code>. The <code>--override_module</code> line above points Bazel at the installed toolchain.</p>

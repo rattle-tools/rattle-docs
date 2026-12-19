@@ -1,0 +1,24 @@
+---
+title: Learn Rattle
+description: Where to learn Rattle and AnTT: links to upstream's guide, reference, threat model and examples.
+---
+<h1>Learn Rattle</h1>
+<p>This site does not reproduce upstream's documentation. These are the primary sources, pinned to the commit the community toolchain is built from (<code>3237c14</code>).</p>
+<table>
+<tr><th>Read</th><th>What it is</th></tr>
+<tr><td><a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md">A guide to Rattle</a></td><td>Start here: crates, contracts, proofs, the Rust dialect, operators that need proofs.</td></tr>
+<tr><td><a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/REFERENCE.md">Reference</a></td><td>Detailed rules and edge cases.</td></tr>
+<tr><td><a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md">Threat model</a></td><td>What is trusted and what the known holes are. Read before relying on a proof.</td></tr>
+<tr><td><a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/BY_HAND.md">Proving by hand</a> and <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/MACROS.md">Macros</a></td><td>Advanced topics: handwritten proofs, macro reference.</td></tr>
+<tr><td><a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer.md">AnTT primer</a></td><td>The proof language that contracts are written in.</td></tr>
+<tr><td><a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/first_programs/README.md">First programs</a></td><td>Small programs in the Rust dialect.</td></tr>
+<tr><td><a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/README.md">Verified programs</a></td><td>Smaller programs with contracts and proofs.</td></tr>
+<tr><td><a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/exprc/README.md">exprc</a> and <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/zlib/README.md">zlib</a></td><td>Larger verified examples.</td></tr>
+</table>
+<h2>How the pieces fit</h2>
+<ul>
+<li>A crate keeps code in <code>src/</code> (<code>.rt</code>), definitions for contracts in <code>specs/</code> and proofs in <code>proofs/</code> (both AnTT), plus a Bazel file.</li>
+<li>Contracts (<code>requires</code>, <code>ensures</code>) are written in AnTT. The compiler turns them into proof obligations and discharges the routine ones.</li>
+<li>Building a crate checks its proofs. The build fails if one is missing.</li>
+</ul>
+<p>Upstream says Rattle is a research preview, "not maintained and not accepting contributions".</p>

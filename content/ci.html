@@ -1,0 +1,44 @@
+---
+title: CI/CD
+description: Use the community Rattle toolchain in GitHub Actions, GitLab CI and Jenkins.
+---
+<h1>CI/CD</h1>
+<p>A Rattle build fails unless every proof obligation is discharged, so a green build is also the verification result. None of these templates passes <code>--unproved</code>.</p>
+<div class="note">Upstream: "A check does not defend against hostile build files or forged caches. Do not share AnTT's or Bazel's cache with people or jobs that you do not trust." Do not enable shared caches for pull requests from forks.</div>
+
+<h2>GitHub Actions</h2>
+<pre><code>name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rattle-tools/setup-rattle@v1
+        with:
+          version: '0.1.0'
+      - run: bazel build //...</code></pre>
+<ul>
+<li>Inputs: <code>version</code>, <code>sha256</code> (override the pinned checksum), <code>install-bazel</code>, <code>cache</code>.</li>
+<li>It exports <code>RATTLE_HOME</code>, puts <code>rattle</code> and <code>bazel</code> on <code>PATH</code>, and configures Bazel so <code>bazel_dep(name = "rattle")</code> resolves.</li>
+<li><strong>Tested:</strong> from an independent repository on GitHub-hosted runners (hello world, a passing proof, a rejected proof). Windows, macOS and ARM are rejected with a clear error.</li>
+<li>A build of a small project took about 13 minutes on a 4-core hosted runner without a Bazel cache.</li>
+<li>Source and details: <a href="https://github.com/rattle-tools/setup-rattle">setup-rattle</a>. Another community action with a different design (it also caches proofs) is <a href="https://github.com/CS21B043/setup-rattle">CS21B043/setup-rattle</a>.</li>
+</ul>
+
+<h2>GitLab CI</h2>
+<pre><code>include:
+  - remote: 'https://raw.githubusercontent.com/rattle-tools/rattle-toolchain/main/integrations/gitlab/rattle.gitlab-ci.yml'
+variables:
+  RATTLE_TARGETS: "//..."</code></pre>
+<p>Jobs: <code>rattle:compile</code>, <code>rattle:verify</code>, <code>rattle:test</code>, and optional <code>rattle:package</code> (set <code>RATTLE_PACKAGE=1</code>).</p>
+<p><strong>Tested:</strong> the commands in the template were extracted and run in the public image against an example project. <strong>Not tested:</strong> a real GitLab pipeline.</p>
+
+<h2>Jenkins</h2>
+<p>Copy <a href="https://github.com/rattle-tools/rattle-toolchain/blob/main/integrations/jenkins/Jenkinsfile">integrations/jenkins/Jenkinsfile</a>. It is a declarative pipeline that runs in the public Docker image through the Docker Pipeline plugin, with parameters <code>RATTLE_IMAGE</code>, <code>RATTLE_TARGETS</code>, <code>DISK_CACHE</code> and <code>PACKAGE</code>.</p>
+<p><strong>Tested:</strong> Jenkins' Declarative linter, and a full run on a fresh Jenkins LTS controller in Docker (<code>tests/ci/jenkins/run.sh</code>). The run found two bugs that a lint did not, one of which only appears on a job's first build. <strong>Not tested:</strong> a production Jenkins installation.</p>
+
+<h2>Dev Container</h2>
+<p>Run with the official <code>devcontainer</code> command-line tool: the container starts, the setup command runs, and hello world builds. It has not been opened in the VS Code Dev Containers interface.</p>
