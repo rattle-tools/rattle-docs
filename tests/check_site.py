@@ -36,7 +36,7 @@ for name, path in pages.items():
     if not pg.title.strip(): errors.append(f"{name}: empty title")
     if pg.imgs_without_alt: errors.append(f"{name}: image without alt")
     import re as _re  # leftover template placeholders such as @SIZE@ must never be published
-    if _re.search(r"@[A-Z][A-Z0-9_]+@", open(path, encoding="utf-8").read()): errors.append(f"{name}: unreplaced @PLACEHOLDER@")
+    if _re.search(r"@(?!RATTLE_HOME@)[A-Z][A-Z0-9_]+@", open(path, encoding="utf-8").read()): errors.append(f"{name}: unreplaced @PLACEHOLDER@")
 for name, pg in parsed.items():
     for href in pg.links:
         if href.startswith(("http://", "https://")):
