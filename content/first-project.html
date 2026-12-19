@@ -5,6 +5,11 @@ description: Build hello world, then see a proof obligation pass and a wrong pro
 <h1>Your first project</h1>
 <p>The <a href="https://github.com/rattle-tools/rattle-toolchain/tree/main/examples">examples</a> in the toolchain repository are small standalone Bazel projects. Clone it, install the toolchain (<a href="install.html">Install</a>), then:</p>
 
+<h2>The quickest way (toolchain 0.2.0 images)</h2>
+<pre><code>printf 'fn main() {\n    println!("Hello from Rattle!");\n}\n' &gt; hello.rs
+docker run --rm -v "$PWD":/src ghcr.io/rattle-tools/rattle:slim rattle-run hello.rs</code></pre>
+<p>This compiles without checking any proof and says so. To verify proofs, use the <code>full</code> image and <code>--proved</code>; see <a href="cli.html">the CLI page</a>. The Bazel projects below are the way to build larger programs.</p>
+
 <h2>Hello world</h2>
 <pre><code>cd examples/hello-world
 bazel build //...

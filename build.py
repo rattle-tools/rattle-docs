@@ -4,7 +4,7 @@ import html, pathlib, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).parent
 SITE = ROOT / "site"
-NAV = [("index", "Home"), ("install", "Install"), ("first-project", "First project"), ("ci", "CI/CD"),
+NAV = [("index", "Home"), ("install", "Install"), ("images", "Images"), ("cli", "CLI"), ("first-project", "First project"), ("ci", "CI/CD"),
        ("editor", "Editor"), ("learn", "Learn"), ("status", "Status"), ("security", "Security"), ("community", "Community")]
 UPDATED = "2026-12-19"
 

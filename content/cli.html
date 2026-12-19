@@ -1,0 +1,31 @@
+---
+title: rattle-run, rattle-build, rattle-check
+description: The command-line wrappers in the images, what compiling versus proving means, and exact behaviour.
+---
+<h1>rattle-run, rattle-build, rattle-check</h1>
+<pre><code>rattle-run hello.rs                 # build and run
+rattle-build hello.rs -o hello      # build an executable
+rattle-check hello.rs               # check, produce nothing
+rattle-run --proved hello.rs        # verify every proof obligation first (full and dev)
+rattle-run --release hello.rs       # optimized build
+rattle-run .                        # a crate folder with src/main.rt (or .rs)
+rattle-run hello.rs -- arg1 arg2    # arguments after -- go to the program</code></pre>
+<h2>Compiling is not proving</h2>
+<table>
+<tr><th>Mode</th><th>What happens</th><th>What it tells you</th></tr>
+<tr><td><strong>Unproved</strong></td><td>The compiler parses, resolves names and type-checks, using the prebuilt standard library. Well under a second for a small program.</td><td>The program is well-formed. <strong>No proof was checked.</strong> Every run prints this.</td></tr>
+<tr><td><strong>Proved</strong></td><td>Upstream's Bazel rules build the program and the build fails unless every proof obligation is discharged.</td><td>The program meets its contracts, within the limits in upstream's threat model.</td></tr>
+</table>
+<p>The default is proved in <code>full</code>, unproved in <code>slim</code> and <code>dev</code>. <code>--proved</code> in <code>slim</code> stops with an error and a pointer to <code>full</code>. The tools never fall back from proved to unproved.</p>
+<h2>A failing proof, for real</h2>
+<pre><code>$ rattle-check --proved rejected
+...
+    goal overflow_add-result, line 8 : (args.x + args.y) &lt; (2 ^ 8)
+rattle-check: REJECTED (exit 1): see the messages above.</code></pre>
+<h2>Exit status and files</h2>
+<ul>
+<li><code>0</code> success. <code>1</code> the build, check or proof failed. <code>2</code> usage or environment error. After a successful build, <code>rattle-run</code> returns the program's own status.</li>
+<li>Paths with spaces work. Nothing is written beside your sources except what you ask for with <code>-o</code>.</li>
+<li>The images run as a non-root user. If your mounted folder belongs to another user, add <code>--user "$(id -u):$(id -g)"</code>; otherwise you get a message that says so. Started as root, the tools hand produced files to the folder's owner.</li>
+</ul>
+<p>Full reference, including the exact compiler invocations: <a href="https://github.com/rattle-tools/rattle-toolchain/blob/main/docs/cli.md">docs/cli.md</a>.</p>

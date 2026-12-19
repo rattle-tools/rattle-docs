@@ -13,6 +13,7 @@ code --install-extension rattle-vscode-0.1.0.vsix</code></pre>
 <tr><td>Syntax highlighting (AnTT is highlighted inside <code>requires</code>/<code>ensures</code> clauses)</td><td class="pass">grammar unit-tested</td></tr>
 <tr><td>Snippets, language configuration</td><td>present, lightly tested</td></tr>
 <tr><td>Toolchain detection</td><td class="pass">unit-tested</td></tr>
+<tr><td>Check, Verify and Run the current file with <code>rattle-check</code>/<code>rattle-run</code> (extension 0.2.0; toolchain 0.2.0 or later)</td><td class="pass">wrapper detection and command lines unit-tested; Problems panel tested in a real VS Code with fake wrappers</td></tr>
 <tr><td>Build and Verify commands (Bazel)</td><td class="todo">tested with a fake Bazel only, not a real build from the extension</td></tr>
 <tr><td>Compiler errors in the Problems panel</td><td class="pass">tested in a real VS Code with captured real compiler output</td></tr>
 <tr><td>Docker and WSL execution</td><td class="todo">command construction tested; not run</td></tr>
