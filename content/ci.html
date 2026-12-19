@@ -28,6 +28,16 @@ jobs:
 <li>Source and details: <a href="https://github.com/rattle-tools/setup-rattle">setup-rattle</a>. Another community action with a different design (it also caches proofs) is <a href="https://github.com/CS21B043/setup-rattle">CS21B043/setup-rattle</a>.</li>
 </ul>
 
+<p>To use an image variant in a job instead of installing the archive, run the job in a container:</p>
+<pre><code>jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container: ghcr.io/rattle-tools/rattle:full
+    steps:
+      - uses: actions/checkout@v7
+      - run: rattle-check --proved .</code></pre>
+<p>With toolchain 0.2.0, <code>setup-rattle</code> also takes <code>stdlib: 'true'</code> so that <code>rattle-run</code> and <code>rattle-check</code> work unproved without further setup.</p>
+
 <h2>GitLab CI</h2>
 <pre><code>include:
   - remote: 'https://raw.githubusercontent.com/rattle-tools/rattle-toolchain/main/integrations/gitlab/rattle.gitlab-ci.yml'

@@ -1,0 +1,36 @@
+---
+title: Docker images
+description: The slim, full and dev images of the community Rattle toolchain, how they differ, and which tag to use.
+---
+<h1>Docker images</h1>
+<p>Since toolchain 0.2.0 there are three variants. All are published as <code>ghcr.io/rattle-tools/rattle</code> and <code>istra23/rattle</code> (identical digests), need no login, and run on Linux x86-64 with AVX2.</p>
+<table>
+<tr><th></th><th>slim</th><th>full</th><th>dev</th></tr>
+<tr><td>For</td><td>trying Rattle, fast unproved builds</td><td>proof verification, CI, offline use</td><td>developing with Bazel, Dev Containers</td></tr>
+<tr><td>Size (compressed)</td><td>@SLIM@</td><td>@FULL@</td><td>@DEV@</td></tr>
+<tr><td>Proofs</td><td class="todo">none: <code>--proved</code> is an error</td><td class="pass">on by default; works with the network off</td><td>available; the proof cache starts empty</td></tr>
+<tr><td>Bazel</td><td>no</td><td>yes</td><td>yes, plus the upstream source tree</td></tr>
+<tr><td>Runs as</td><td>non-root (uid 1000)</td><td>non-root (uid 1000)</td><td>root, like the 0.1.0 image</td></tr>
+<tr><td>Working directory</td><td><code>/src</code></td><td><code>/src</code></td><td><code>/opt/rattle/rattle</code> (use <code>-w /src</code>)</td></tr>
+</table>
+<h2>Which one?</h2>
+<ul>
+<li><strong>I just want to compile and run a program:</strong> <code>slim</code>. It is small and starts fast, and it tells you on every run that no proof was checked.</li>
+<li><strong>I want the verification:</strong> <code>full</code>. The standard library's proofs are already in a cache, so checking your own program takes seconds, not minutes, even offline.
+ A cold proof of the standard library takes about 17 GB of RAM, which is why the cache is baked in.</li>
+<li><strong>I use Bazel projects, Dev Containers, or want the source:</strong> <code>dev</code>.</li>
+</ul>
+<pre><code>docker run --rm -v "$PWD":/src ghcr.io/rattle-tools/rattle:slim rattle-run hello.rs
+docker run --rm -v "$PWD":/src ghcr.io/rattle-tools/rattle:full rattle-run --proved hello.rs
+docker run --rm -it -v "$PWD":/src -w /src -v rattle-cache:/var/cache/rattle ghcr.io/rattle-tools/rattle:dev</code></pre>
+<h2>Tags</h2>
+<table>
+<tr><th>Tag</th><th>Meaning</th><th>Moves?</th></tr>
+<tr><td><code>0.2.0-slim</code>, <code>0.2.0-full</code>, <code>0.2.0-dev</code></td><td>one variant of one release</td><td>never</td></tr>
+<tr><td><code>0.2.0</code></td><td>the dev variant of that release</td><td>never</td></tr>
+<tr><td><code>slim</code>, <code>full</code>, <code>dev</code></td><td>the newest release of that variant</td><td>forward only</td></tr>
+<tr><td><code>latest</code></td><td>the newest <em>dev</em> image, so it still means what it meant in 0.1.0</td><td>forward only</td></tr>
+<tr><td><code>0.1.0</code></td><td>the original image, untouched</td><td>never</td></tr>
+</table>
+<p>Upgrading from 0.1.0: <a href="https://github.com/rattle-tools/rattle-toolchain/blob/main/docs/migration-0.1.0-to-0.2.0.md">migration guide</a>. Details and security notes: <a href="https://github.com/rattle-tools/rattle-toolchain/blob/main/docs/images.md">docs/images.md</a>. Measured sizes and timings: <a href="https://github.com/rattle-tools/rattle-toolchain/blob/main/docs/benchmarks.md">benchmarks</a>.</p>
+<div class="note">Images are scanned with Trivy and published with an SBOM and build provenance. They still contain Rattle, which upstream says is not security audited. The compiler binary is not formally verified.</div>

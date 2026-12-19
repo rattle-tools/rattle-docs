@@ -12,6 +12,10 @@ description: Install the community Rattle toolchain with Docker, the release arc
 </ul>
 
 <h2>Docker (no login needed)</h2>
+<p>Since 0.2.0 there are three variants; see <a href="images.html">Images</a>. The quickest start:</p>
+<pre><code>docker run --rm -v "$PWD":/src ghcr.io/rattle-tools/rattle:slim rattle-run hello.rs        # compile and run, no proofs
+docker run --rm -v "$PWD":/src ghcr.io/rattle-tools/rattle:full rattle-run --proved hello.rs  # verify, then run</code></pre>
+<p>The original 0.1.0 image is unchanged. Its instructions:</p>
 <pre><code>docker pull ghcr.io/rattle-tools/rattle:0.1.0
 # or
 docker pull istra23/rattle:0.1.0

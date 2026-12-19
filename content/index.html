@@ -9,6 +9,8 @@ description: Unofficial, community-maintained tools for trying the Rattle langua
 <h2>Pick a starting point</h2>
 <div class="cards">
   <div class="card"><h3><a href="install.html">Install</a></h3><p>Docker image, release archive, or GitHub Action.</p></div>
+  <div class="card"><h3><a href="images.html">Images</a></h3><p>slim, full and dev, and which tag to use.</p></div>
+  <div class="card"><h3><a href="cli.html">CLI</a></h3><p>rattle-run, rattle-build, rattle-check; proved versus unproved.</p></div>
   <div class="card"><h3><a href="first-project.html">First project</a></h3><p>Hello world, then a proof that passes and one that is rejected.</p></div>
   <div class="card"><h3><a href="ci.html">CI/CD</a></h3><p>GitHub Actions, GitLab CI and Jenkins.</p></div>
   <div class="card"><h3><a href="editor.html">Editor</a></h3><p>VS Code extension (early) and what upstream provides.</p></div>
@@ -27,7 +29,5 @@ description: Unofficial, community-maintained tools for trying the Rattle langua
 <p>Planned, not started: a language server for Rattle, a larger examples repository, and a local playground. See <a href="community.html">Community</a>.</p>
 
 <h2>Quick start</h2>
-<pre><code>docker run --rm -it -v "$PWD":/workspace ghcr.io/rattle-tools/rattle:0.1.0
-# inside the container, once:
-echo "common --override_module=rattle=/opt/rattle/rattle" &gt;&gt; ~/.bazelrc</code></pre>
+<pre><code>docker run --rm -v "$PWD":/src ghcr.io/rattle-tools/rattle:slim rattle-run hello.rs</code></pre>
 <p>Then continue with <a href="first-project.html">your first project</a>.</p>
